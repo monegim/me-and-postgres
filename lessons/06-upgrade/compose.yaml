@@ -1,0 +1,27 @@
+name: dbre-upgrade
+x-common: &common
+  environment:
+    POSTGRES_PASSWORD: postgres
+    POSTGRES_DB: app
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d app"]
+    interval: 2s
+    timeout: 3s
+    retries: 20
+
+services:
+  source:
+    <<: *common
+    image: postgres:16
+    volumes:
+      - source:/var/lib/postgresql/data
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+  target:
+    <<: *common
+    image: postgres:18
+    volumes:
+      - target:/var/lib/postgresql
+
+volumes:
+  source:
+  target:

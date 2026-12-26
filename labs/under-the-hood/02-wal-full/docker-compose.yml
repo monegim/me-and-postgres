@@ -1,0 +1,24 @@
+name: dbre-incident-02
+services:
+  primary:
+    image: postgres:16
+    container_name: lab32-primary
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appdb
+      POSTGRES_INITDB_ARGS: "--waldir=/pgwal/wal"
+    entrypoint: ["bash", "-ec", "chown postgres:postgres /pgwal; exec docker-entrypoint.sh postgres -c wal_level=logical -c max_wal_size=64MB -c min_wal_size=32MB"]
+    tmpfs:
+      - /pgwal:size=300m
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
