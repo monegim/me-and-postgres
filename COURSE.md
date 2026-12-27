@@ -54,6 +54,14 @@ automated solution run verifies the fixtures. It does not assess your skills.
 | 9. Availability | [Patroni and HAProxy](lessons/07-failover/README.md), lab 86 | Observe a leader change through the client endpoint. Confirm that the old leader rejoins as a replica and the marker survives. |
 | 10. Automation | Labs 87–90 and [Ansible](lessons/08-automation/README.md) | Demonstrate that dry runs leave the setting untouched, a second apply is a no-op, and drift is detected on the next run. |
 
+## On-call practice
+
+Use the [five on-call drills](labs/oncall/README.md) after the core route.
+Start with `just oncall 101` and diagnose the latency alert before viewing
+the solution. For the recovery drills record which writes were confirmed,
+which were lost and which had an unknown outcome. Reconcile each with the
+database before deciding whether a retry is safe.
+
 ## Final assessment
 
 Use a fresh [failover lab](lessons/07-failover/README.md). Set a practice

@@ -22,8 +22,9 @@ evidence. The course runs locally and requires no paid account.
 8. [Major upgrade](lessons/06-upgrade/README.md) — migrate from PostgreSQL 16 to 18.
 9. [Failover](lessons/07-failover/README.md) — follow a leader change through HAProxy.
 10. [Automation](lessons/08-automation/README.md) — detect and correct configuration drift with Ansible.
+11. [On-call drills](labs/oncall/README.md) — diagnose slow requests, test alerts and recover from ambiguous writes.
 
-The 100 isolated exercises use the repository's [Apache 2.0 license](LICENSE). Run
+The 100 isolated exercises and five on-call drills use the repository's [Apache 2.0 license](LICENSE). Run
 `just labs` to list them and `just lab 51` to recover from an accidental delete.
 They run in disposable containers independent of the shared Compose lab.
 

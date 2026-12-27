@@ -1,3 +1,4 @@
+export PSQL_PAGER=cat
 set -eu -o pipefail
 mode=$1
 selected=$2

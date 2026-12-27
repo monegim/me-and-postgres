@@ -17,9 +17,10 @@ case "$mode" in
     test) options= ;;
     *) exit 2 ;;
 esac
-[[ $id =~ ^([0-9]{2}|100)$ || ($mode == test && ( $id == all || $id =~ ^[0-9]{2}-[a-z]+$ )) ]] || exit 2
+[[ $id =~ ^([0-9]{2}|10[0-4])$ || ($mode == test && ( $id == all || $id =~ ^[0-9]{2}-[a-z]+$ )) ]] || exit 2
 files=()
-for file in [0-9]*.sh; do
+for file in [0-9]*.sh oncall/replication.sh; do
+    if [[ $file == oncall/* && $id == all ]]; then continue; fi
     if [[ $id == all || $id.sh == "$file" ]] || grep -q "^exercise \"$id\" " "$file"; then
         files+=("$file")
     fi

@@ -1,0 +1,8 @@
+services:
+  proxy:
+    ports: !reset []
+  client:
+    image: dbre-patroni:18
+    entrypoint: ["sleep", "infinity"]
+    depends_on:
+      - proxy

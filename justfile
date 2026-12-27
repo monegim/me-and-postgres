@@ -98,3 +98,7 @@ ha-clean:
 # Manage the upgrade target's database-local lock timeout with Ansible
 automation mode="check":
   bash lessons/08-automation/run.sh {{quote(mode)}}
+
+# Run an on-call drill (101–105), or use test to exercise the solution
+oncall id mode="play":
+  bash labs/oncall/run.sh {{quote(id)}} {{quote(mode)}}
